@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>텐텐 사랑방 — 전유진 홍보관</title>
+<meta name="description" content="트로트 가수 전유진 홍보관 '텐텐 사랑방' 안내 — 경북 포항시 남구 일월로 148, 2층" />
+<meta property="og:title" content="텐텐 사랑방 — 전유진 홍보관" />
+<meta property="og:description" content="JEON YU JIN · ONLY YOU · 2026.5.30 개소" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --brand:#0f766e; --brand-dark:#0b534d; --brand-deep:#063b37;
+    --ink:#f6f7f2; --gold:#e0b15a;
+    --serif:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','맑은 고딕',serif;
+    --sans:'Noto Sans KR','Pretendard','맑은 고딕','Malgun Gothic',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;background:#000;overflow:hidden;}
+  body{font-family:var(--sans);color:var(--ink);
+    -webkit-tap-highlight-color:transparent;}
+  #app{position:fixed;inset:0;background:#000;cursor:default;}
+  #app.idle{cursor:none;}
+  #stage{position:absolute;inset:0;overflow:hidden;background:#000;}
+
+  .layer{position:absolute;inset:0;opacity:0;transition:opacity 1100ms ease;will-change:opacity;}
+  .layer.show{opacity:1;}
+  .layer .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform;}
+
+  @keyframes kbZoomIn  {from{transform:scale(1.0)}  to{transform:scale(1.13)}}
+  @keyframes kbZoomOut {from{transform:scale(1.13)} to{transform:scale(1.0)}}
+  @keyframes kbPanLeft {from{transform:scale(1.12) translateX(2.4%)}  to{transform:scale(1.12) translateX(-2.4%)}}
+  @keyframes kbPanRight{from{transform:scale(1.12) translateX(-2.4%)} to{transform:scale(1.12) translateX(2.4%)}}
+  @keyframes kbPanUp   {from{transform:scale(1.12) translateY(2.4%)}  to{transform:scale(1.12) translateY(-2.4%)}}
+  .fx-fade .media,.fx-zoom-in .media{animation:kbZoomIn var(--kb) ease-out forwards;}
+  .fx-zoom-out .media{animation:kbZoomOut var(--kb) ease-out forwards;}
+  .fx-pan-left .media{animation:kbPanLeft var(--kb) linear forwards;}
+  .fx-pan-right .media{animation:kbPanRight var(--kb) linear forwards;}
+  .fx-pan-up .media{animation:kbPanUp var(--kb) linear forwards;}
+  #app.paused .media{animation-play-state:paused !important;}
+  .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 35%, transparent 55%, rgba(0,0,0,.30) 100%);}
+
+  /* 자막 */
+  #caption-wrap{position:absolute;left:0;right:0;bottom:0;z-index:20;
+    padding:clamp(28px,7vh,90px) clamp(22px,7vw,120px) clamp(80px,12vh,120px);
+    background:linear-gradient(to top, rgba(0,0,0,.74) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,0) 100%);
+    pointer-events:none;transition:opacity 300ms ease;}
+  #app.nocap #caption-wrap{opacity:0;}
+  #caption{max-width:min(1100px,94%);opacity:0;transform:translateY(14px);
+    transition:opacity 700ms ease, transform 700ms ease;}
+  #caption.show{opacity:1;transform:translateY(0);}
+  .cap-accent{display:inline-block;width:46px;height:3px;border-radius:3px;background:var(--gold);
+    margin-bottom:clamp(12px,2vh,20px);transform-origin:left;transform:scaleX(0);transition:transform 800ms ease 200ms;}
+  #caption.show .cap-accent{transform:scaleX(1);}
+  .cap-main{font-family:var(--serif);font-weight:700;line-height:1.28;font-size:clamp(22px,4.2vw,58px);
+    text-shadow:0 3px 22px rgba(0,0,0,.55);}
+  .cap-sub{margin-top:clamp(7px,1.5vh,16px);font-family:var(--sans);font-weight:400;
+    font-size:clamp(14px,2vw,27px);color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.5);line-height:1.5;}
+
+  /* 오프닝/클로징 카드 */
+  .info-card{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:clamp(14px,2.4vh,28px);text-align:center;padding:6vw;
+    background:radial-gradient(120% 120% at 50% 25%, var(--brand) 0%, var(--brand-deep) 70%, #021a18 100%);}
+  .info-logo{font-family:var(--serif);font-weight:700;font-size:clamp(32px,6vw,80px);}
+  .info-logo small{display:block;font-family:var(--sans);font-weight:400;font-size:clamp(12px,1.8vw,22px);
+    letter-spacing:.3em;color:var(--gold);margin-top:12px;}
+  .info-rows{font-family:var(--sans);font-size:clamp(14px,2vw,24px);line-height:2;opacity:.95;}
+  .info-rows b{color:var(--gold);font-weight:500;}
+
+  /* UI */
+  #ui{position:absolute;inset:0;z-index:40;pointer-events:none;}
+  #progress{position:absolute;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.12);}
+  #progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--gold));transition:width 120ms linear;}
+  #topinfo{position:absolute;top:14px;right:18px;display:flex;gap:10px;align-items:center;
+    font-size:13px;color:rgba(255,255,255,.7);opacity:0;transition:opacity .35s;}
+  #app:not(.idle) #topinfo{opacity:1;}
+  .pill{padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(0,0,0,.4);}
+
+  #controls{position:absolute;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;
+    justify-content:center;flex-wrap:wrap;gap:10px;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));
+    opacity:0;transition:opacity .35s;pointer-events:none;}
+  #app:not(.idle) #controls{opacity:1;pointer-events:auto;}
+  .btn{pointer-events:auto;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.5);
+    color:#fff;backdrop-filter:blur(6px);width:46px;height:46px;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;font-size:18px;transition:background .2s,transform .1s;}
+  .btn:hover{background:var(--brand);} .btn:active{transform:scale(.92);}
+  .btn.wide{width:auto;padding:0 16px;border-radius:24px;font-size:14px;gap:8px;font-family:var(--sans);}
+  .btn.on{background:var(--brand);border-color:var(--gold);}
+
+  /* 시작 포스터 / 종료 카드 */
+  #poster,#endcard{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:24px;text-align:center;padding:8vw;
+    background:radial-gradient(120% 120% at 50% 20%, var(--brand) 0%, var(--brand-deep) 70%, #021a18 100%);
+    transition:opacity 600ms ease;}
+  #poster.hide,#endcard.hide{opacity:0;pointer-events:none;}
+  #poster h1,#endcard h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,6vw,80px);}
+  #poster h1 small,#endcard h1 small{display:block;font-family:var(--sans);font-weight:400;
+    font-size:clamp(12px,1.8vw,23px);letter-spacing:.32em;color:var(--gold);margin-top:14px;}
+  #poster p,#endcard p{font-size:clamp(14px,1.8vw,20px);opacity:.88;max-width:600px;line-height:1.7;}
+  .startbtn{cursor:pointer;border:none;border-radius:999px;background:#fff;color:var(--brand-dark);
+    font-family:var(--sans);font-weight:700;font-size:clamp(15px,1.8vw,19px);padding:15px 38px;
+    box-shadow:0 14px 44px rgba(0,0,0,.35);transition:transform .12s;}
+  .startbtn:hover{transform:translateY(-2px);}
+  @media (prefers-reduced-motion: reduce){.media{animation:none !important;}}
+</style>
+</head>
+<body>
+<div id="app" class="idle">
+  <div id="stage"></div>
+
+  <div id="caption-wrap"><div id="caption">
+    <span class="cap-accent"></span>
+    <div class="cap-main"></div>
+    <div class="cap-sub"></div>
+  </div></div>
+
+  <div id="ui">
+    <div id="progress"><div class="bar"></div></div>
+    <div id="topinfo">
+      <span class="pill" id="modePill">전체</span>
+      <span class="pill" id="countPill">0 / 0</span>
+    </div>
+    <div id="controls">
+      <button class="btn" id="cPrev" title="이전(←)">⏮</button>
+      <button class="btn" id="cPlay" title="재생/일시정지(Space)">⏸</button>
+      <button class="btn" id="cNext" title="다음(→)">⏭</button>
+      <button class="btn" id="cMute" title="음악 켜기/끄기(M)">🔇</button>
+      <button class="btn on wide" id="cCap" title="설명 켜기/끄기(C)">💬 설명</button>
+      <button class="btn wide" id="cMode" title="전체/짧은(S)">⛶ 전체</button>
+      <button class="btn wide" id="cRestart" title="처음부터(R)">↺ 처음부터</button>
+      <button class="btn wide" id="cFull" title="전체화면(F)">⛶ 전체화면</button>
+    </div>
+  </div>
+
+  <div id="poster">
+    <h1>텐텐 사랑방<small>JEON YU JIN · ONLY YOU</small></h1>
+    <p>전유진 가수님 홍보관, 텐텐 사랑방을 소개합니다.<br/>2026.5.30 개소 · 경북 포항시 남구 일월로 148, 2층</p>
+    <button class="startbtn" id="playBtn">▷ 영상 시작하기</button>
+  </div>
+
+  <div id="endcard" class="hide">
+    <h1>텐텐 사랑방<small>경북 포항시 남구 일월로 148, 2층</small></h1>
+    <p>전유진 공식 팬카페 <b>온리유</b> · 2026.5.30(토) 개소<br/>방문해 주셔서 감사합니다.</p>
+    <button class="startbtn" id="replayBtn">↺ 다시 보기</button>
+  </div>
+</div>
+
+<audio id="bgm" loop preload="auto"><source src="bgm.mp3" type="audio/mpeg" /></audio>
+
+<!-- 설명·구성 데이터 (이 파일 하나만 고치면 설명/순서가 바뀝니다) -->
+<script src="data.js"></script>
+<script>
+/* =====================================================================
+   웹 버전 플레이어. 사진은 img/ 폴더의 축소본을 사용합니다.
+   영상은 추후 유튜브 링크를 받으면 data.js 의 videos 에 {yt:"동영상ID"}
+   형태로 채워 넣어 사진 사이에 임베드됩니다. (현재는 사진만 재생)
+   ===================================================================== */
+var IMG_BASE = 'img/';
+var D = window.TT_PROMO;
+var FX = ['zoom-in','pan-left','zoom-out','pan-right','pan-up','fade'];
+
+/* videos 항목 중 {yt:"ID"} 형태(유튜브)만 사용. 문자열(mp4)은 웹에서 건너뜀 */
+function webVideos(){
+  return (D.videos||[]).filter(function(v){ return v && typeof v==='object' && v.yt; });
+}
+
+function buildScenes(){
+  var P = D.photos.slice();
+  var V = webVideos();
+  var s = [];
+  s.push({ type:'card', kind:'opening', cap:D.opening.cap, sub:D.opening.sub, hi:true, dur:5000 });
+  var n = P.length;
+  var slots = V.length ? [0, Math.floor(n/4), Math.floor(n/2), Math.floor(n*3/4)].slice(0,V.length) : [];
+  var vi = 0;
+  for(var i=0;i<n;i++){
+    if(vi<V.length && i===slots[vi]){
+      s.push({ type:'video', yt:V[vi].yt, sub:V[vi].sub||'텐텐 사랑방 현장 영상', hi:true, dur:V[vi].dur||30000 });
+      vi++;
+    }
+    var p = P[i];
+    s.push({ type:'image', src:p.f, cap:p.cap||'', sub:p.sub||'', fx:FX[i%FX.length],
+             hi: !!p.cap || (i%7===0) });
+  }
+  while(vi<V.length){ s.push({type:'video',yt:V[vi].yt,sub:V[vi].sub||'텐텐 사랑방 현장 영상',hi:true,dur:V[vi].dur||30000}); vi++; }
+  s.push({ type:'card', kind:'closing', cap:D.closing.cap, sub:D.closing.sub, hi:true, dur:6500 });
+  return s;
+}
+var ALL = buildScenes();
+
+var app=document.getElementById('app'), stage=document.getElementById('stage');
+var capWrap=document.getElementById('caption'), capMain=capWrap.querySelector('.cap-main'),
+    capSub=capWrap.querySelector('.cap-sub'), bar=document.querySelector('#progress .bar');
+var bgm=document.getElementById('bgm');
+var modePill=document.getElementById('modePill'), countPill=document.getElementById('countPill');
+
+var capsOn=true, shortMode=false, muted=true, paused=false, ended=false;
+var idx=-1, timer=null, rafId=null, sceneStart=0, sceneDur=0, sceneRemaining=0;
+
+function curList(){ return shortMode ? ALL.filter(function(x){return x.hi;}) : ALL; }
+
+function durOf(sc){
+  if(sc.dur) return sc.dur;
+  if(capsOn && (sc.sub||sc.cap)) return sc.cap ? 6800 : 6000;
+  return 3800;
+}
+
+function buildLayer(sc,i){
+  var layer=document.createElement('div');
+  layer.className='layer fx-'+(sc.fx||'fade');
+  layer.style.setProperty('--kb',(durOf(sc)+1400)+'ms');
+  if(sc.type==='video' && sc.yt){
+    var ifr=document.createElement('iframe');
+    ifr.className='media'; ifr.style.border='0';
+    ifr.allow='autoplay; encrypted-media; picture-in-picture';
+    ifr.setAttribute('allowfullscreen','');
+    ifr.src='https://www.youtube.com/embed/'+sc.yt+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1';
+    layer.appendChild(ifr);
+    var vg=document.createElement('div'); vg.className='vignette'; layer.appendChild(vg);
+  } else if(sc.type==='image'){
+    var img=new Image(); img.className='media'; img.src=IMG_BASE+encodeURIComponent(sc.src); img.alt='';
+    layer.appendChild(img);
+  } else {
+    var c=document.createElement('div'); c.className='info-card';
+    c.innerHTML='<div class="info-logo">'+(D.meta.title)+'<small>'+D.meta.brand+'</small></div>'+
+      '<div class="info-rows"><div><b>'+(sc.cap||'')+'</b></div><div>'+(sc.sub||'')+'</div></div>';
+    layer.appendChild(c);
+  }
+  return layer;
+}
+
+function setCaption(sc){
+  capWrap.classList.remove('show');
+  setTimeout(function(){
+    var hasC=!!sc.cap, hasS=!!sc.sub;
+    capMain.textContent=sc.cap||''; capMain.style.display=hasC?'':'none';
+    capSub.textContent=sc.sub||'';  capSub.style.display=hasS?'':'none';
+    capWrap.querySelector('.cap-accent').style.display=hasC?'':'none';
+    if(sc.type!=='card' && (hasC||hasS)) capWrap.classList.add('show');
+  },420);
+}
+
+function showScene(i){
+  var list=curList(); var sc=list[i]; if(!sc) return;
+  var layer=buildLayer(sc,i); stage.appendChild(layer);
+  void layer.offsetWidth;
+  requestAnimationFrame(function(){ layer.classList.add('show'); });
+  setCaption(sc);
+  var layers=stage.querySelectorAll('.layer');
+  if(layers.length>2){ var old=layers[0]; setTimeout(function(){ old.remove(); },1200); }
+  countPill.textContent=(i+1)+' / '+list.length;
+  sceneDur=durOf(sc); sceneRemaining=sceneDur;
+  startTimer(sceneDur);
+}
+function startTimer(ms){
+  clearTimeout(timer); cancelAnimationFrame(rafId);
+  sceneStart=performance.now(); sceneRemaining=ms;
+  timer=setTimeout(next,ms); tickProgress();
+}
+function tickProgress(){
+  var elapsed=performance.now()-sceneStart;
+  var done=Math.min(1,(sceneDur-sceneRemaining+elapsed)/sceneDur);
+  bar.style.width=(done*100).toFixed(1)+'%';
+  if(!paused) rafId=requestAnimationFrame(tickProgress);
+}
+function next(){
+  var list=curList();
+  if(idx>=list.length-1){ finish(); return; }
+  go(idx+1);
+}
+function prev(){ go(Math.max(0,idx-1)); }
+function go(i){ idx=i; bar.style.width='0%'; showScene(idx); }
+
+function finish(){
+  ended=true; clearTimeout(timer); cancelAnimationFrame(rafId);
+  document.getElementById('endcard').classList.remove('hide');
+}
+
+function setPaused(p){
+  paused=p; app.classList.toggle('paused',p);
+  document.getElementById('cPlay').textContent=p?'▶':'⏸';
+  if(p){ clearTimeout(timer); cancelAnimationFrame(rafId);
+    sceneRemaining=sceneRemaining-(performance.now()-sceneStart); }
+  else { startTimer(Math.max(300,sceneRemaining)); }
+}
+function setMuted(m){
+  muted=m; document.getElementById('cMute').textContent=m?'🔇':'🔊';
+  bgm.muted=m; if(!m){var pr=bgm.play(); if(pr&&pr.catch)pr.catch(function(){});} else bgm.pause();
+}
+function setCaps(on){
+  capsOn=on; app.classList.toggle('nocap',!on);
+  document.getElementById('cCap').classList.toggle('on',on);
+}
+function setShort(on){
+  shortMode=on;
+  document.getElementById('cMode').textContent=on?'⚡ 짧은':'⛶ 전체';
+  modePill.textContent=on?'짧은':'전체';
+  go(0);
+}
+function toggleFull(){
+  if(!document.fullscreenElement){ (app.requestFullscreen||app.webkitRequestFullscreen||function(){}).call(app); }
+  else { (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document); }
+}
+
+var idleTimer=null;
+function wake(){ app.classList.remove('idle'); clearTimeout(idleTimer);
+  idleTimer=setTimeout(function(){ if(!paused&&!ended) app.classList.add('idle'); },3000); }
+['mousemove','touchstart','keydown'].forEach(function(e){ window.addEventListener(e,wake,{passive:true}); });
+
+document.getElementById('cPlay').onclick=function(){ setPaused(!paused); };
+document.getElementById('cNext').onclick=function(){ next(); };
+document.getElementById('cPrev').onclick=function(){ prev(); };
+document.getElementById('cMute').onclick=function(){ setMuted(!muted); };
+document.getElementById('cCap').onclick=function(){ setCaps(!capsOn); };
+document.getElementById('cMode').onclick=function(){ setShort(!shortMode); };
+document.getElementById('cRestart').onclick=function(){ restart(); };
+document.getElementById('cFull').onclick=toggleFull;
+document.getElementById('replayBtn').onclick=function(){ restart(); };
+
+window.addEventListener('keydown',function(e){
+  if(e.code==='Space'){ e.preventDefault(); setPaused(!paused); }
+  else if(e.key==='ArrowRight') next();
+  else if(e.key==='ArrowLeft') prev();
+  else if(e.key.toLowerCase()==='f') toggleFull();
+  else if(e.key.toLowerCase()==='m') setMuted(!muted);
+  else if(e.key.toLowerCase()==='r') restart();
+  else if(e.key.toLowerCase()==='c') setCaps(!capsOn);
+  else if(e.key.toLowerCase()==='s') setShort(!shortMode);
+});
+
+function restart(){
+  ended=false;
+  document.getElementById('endcard').classList.add('hide');
+  document.getElementById('poster').classList.add('hide');
+  stage.innerHTML=''; setPaused(false); go(0); wake();
+}
+function start(){
+  document.getElementById('poster').classList.add('hide');
+  setMuted(true); go(0); wake();
+}
+document.getElementById('playBtn').onclick=start;
+</script>
+</body>
+</html>
